@@ -9,7 +9,7 @@ Tmux là một terminal multiplexer, tức là một công cụ cho phép chúng
 
 Trong tmux, prefix là một tổ hợp phím đặc biệt mà bạn cần nhấn trước khi thực hiện các lệnh của tmux. Mặc định, tổ hợp phím prefix trong tmux là Ctrl+b.
 
-Nhưng trong bộ cài đặt này sẽ sử dụng Ctr_a thay thế cho Ctr_b qua thiết lập sau
+Nhưng trong bộ cài đặt này sử dụng `Ctrl-a` thay thế cho `Ctrl-b` qua thiết lập sau:
 
 ```
 unbind C-b
@@ -121,17 +121,17 @@ bind L select-pane -R    # Di chuyển sang pane bên phải khi nhấn Ctrl+b L
 Tăng size cho từng pane
 
 ```
-Ctr_Alt(hold) + <j,k,h,l>
+<prefix> + <Shift-h/j/k/l>
 ```
 
 Chi tiết
 
 ```
-# bạn có thể dùng Alt + h/j/k/l để điều chỉnh kích thước của pane
-bind -n C-M-h resize-pane -L 2    # Thu nhỏ pane theo chiều ngang (trái)
-bind -n C-M-j resize-pane -D 2    # Mở rộng pane theo chiều dọc (xuống)
-bind -n C-M-k resize-pane -U 2    # Mở rộng pane theo chiều dọc (lên)
-bind -n C-M-l resize-pane -R 2    # Mở rộng pane theo chiều ngang (phải)
+# Các phím này có prefix, nên không tranh với Shift-h/j/k/l của Neovim.
+bind H resize-pane -L 2    # Thu nhỏ pane theo chiều ngang (trái)
+bind J resize-pane -D 2    # Mở rộng pane theo chiều dọc (xuống)
+bind K resize-pane -U 2    # Mở rộng pane theo chiều dọc (lên)
+bind L resize-pane -R 2    # Mở rộng pane theo chiều ngang (phải)
 ```
 
 Đổi tên cửa sổ
@@ -211,7 +211,20 @@ tmux new-session -s session_name
 ssh <hostname> -t tmux <session_of_server>
 ```
 
-## Công cụ khác ngoài Tmux - Boybu
+## Tmux và Neovim không xung đột phím
+
+Các phím điều hướng và resize của tmux đều yêu cầu prefix `Ctrl-a`:
+
+```text
+Ctrl-a h/j/k/l       tmux chuyển pane
+Ctrl-a H/J/K/L       tmux resize pane
+Ctrl-h/j/k/l         Neovim chuyển cửa sổ
+Shift-h/j/k/l        Neovim resize cửa sổ
+```
+
+Vì vậy không được đổi các binding tmux trên thành `bind -n` nếu muốn giữ trải nghiệm Neovim. `Alt-1..9` là phím không prefix để chuyển tmux window; Neovim hiện không dùng nhóm phím này.
+
+## Công cụ khác ngoài Tmux - Byobu
 
 Byobu là 1 trình hỗ trợ terminal. Nó mang đến nhiều chức năng hữu ích như chia đôi màn hình, mở tab nhanh,… (Mở windoư giống tmux)
 
