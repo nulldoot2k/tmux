@@ -6,10 +6,7 @@ Tmux là một terminal multiplexer, tức là một công cụ cho phép chúng
 - Chia cửa sổ thành nhiều phần.
 - Tạo các sesion và cửa sổ làm việc độc lập.
 - Chạy các ứng dụng mà không lo bị mất dữ liệu khi kết nối lại.
-
-Trong tmux, prefix là một tổ hợp phím đặc biệt mà bạn cần nhấn trước khi thực hiện các lệnh của tmux. Mặc định, tổ hợp phím prefix trong tmux là Ctrl+b.
-
-Nhưng trong bộ cài đặt này sử dụng `Ctrl-a` thay thế cho `Ctrl-b` qua thiết lập sau:
+Trong tmux, prefix mặc định là Ctrl-b, nhưng cấu hình này đổi thành Ctrl-a.
 
 ```
 unbind C-b
@@ -29,10 +26,12 @@ EOF
 
 Thiết lập nhanh
 
-```bash'
+~~~bash
 git clone https://github.com/nulldoot2k/tmux.git ~/.config/tmux
+mkdir -p ~/.tmux/plugins
+git clone https://github.com/tmux-plugins/tpm.git ~/.tmux/plugins/tpm
 tmux
-```
+~~~
 
 ## Phím tắt - keyword
 
