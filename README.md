@@ -20,9 +20,8 @@ bind C-a send-prefix
 
 ```bash
 brew install tmux
-git clone -b macos git@github.com:nulldoot2k/tmux.git "$HOME/Personal/tmux"
+git clone -b macos git@github.com:nulldoot2k/tmux.git "$HOME/.config/tmux"
 mkdir -p "$HOME/.config" "$HOME/.tmux/plugins"
-ln -sfn "$HOME/Personal/tmux" "$HOME/.config/tmux"
 ln -sfn "$HOME/.config/tmux/tmux.conf" "$HOME/.tmux.conf"
 git clone --depth 1 https://github.com/tmux-plugins/tpm.git "$HOME/.tmux/plugins/tpm"
 tmux new-session -s main
