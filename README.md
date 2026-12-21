@@ -208,7 +208,7 @@ Lưu ý:
 - Chỉ hoạt động trên terminal tmux console.
 - Có thể dùng con lăn chuột bôi đen sau đó phím tắt 'y' để sao chép và <prefix> ] để paste.
 
-Trên macOS, nhấn và thả `Control-a` trước, sau đó mới nhấn phím `[`; không giữ `Control` khi nhấn `[`. Nếu đúng, thanh trạng thái sẽ hiện `COPY MODE`.
+Trên macOS, nhấn và thả `Control-a` trước, sau đó mới nhấn phím `[` hoặc `Space`; không giữ `Control` khi nhấn phím tiếp theo. Nếu đúng, thanh trạng thái sẽ hiện `COPY MODE`.
 ```
 
 ## Connect Remote SSH
