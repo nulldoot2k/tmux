@@ -29,6 +29,8 @@ tmux new-session -s main
 
 Clipboard macOS đã dùng `pbcopy`. Phím copy trong tmux: `Ctrl-a [` → `v` → `y`; paste: `Ctrl-a ]`.
 
+Trên Terminal macOS, bật `Terminal → Settings → Profiles → Keyboard → Use Option as Meta key` để dùng `Option` như `Alt`. Cấu hình branch `macos` dùng `Option + 1…9` để chuyển trực tiếp giữa các window/tab trong session hiện tại. Đây là window, không phải tmux session.
+
 ```bash
 sudo apt-get install tmux
 
@@ -92,7 +94,7 @@ Di chuyển giữa các window
 <prefix> + n  (next window)
 <prefix> + p  (previous window)
 or
-Alt(hold) + <number>(1...9)
+Option(hold) + <number>(1...9)
 ```
 
 Chia cửa sổ theo chiều dọc:
